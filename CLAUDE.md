@@ -21,7 +21,8 @@ com.example.saathi/
 ├── MainActivity.kt
 ├── navigation/SaathiNavHost.kt   all feature graphs wired here
 ├── core/
-│   ├── domain/               Result, Error, DataError (shared by everyone)
+│   ├── domain/               Result, Error, DataError, shared models + contracts (SafetyClassifier, Escalator, repositories)
+│   ├── data/                 shared HttpClient, event repository, coreModule
 │   ├── presentation/         UiText, ObserveAsEvents
 │   └── designsystem/         theme/, components/ (shared composables)
 └── feature/<name>/           conversation, safety, escalation, dashboard, privacy
@@ -34,6 +35,14 @@ com.example.saathi/
 Features never import each other. Cross-feature navigation goes through lambdas wired in `SaathiNavHost`; shared models go in `core/domain`. One module instead of the skills' multi-module layout, so the build stays simple for a hackathon.
 
 ## Team workflow (5 people, parallel AI sessions)
+
+Team and log handles: Charanjeet Singh `charanjeet`, Atul Kumar Singh `atul-ks`, Rudra Sharma `rudra`, Chirag `chirag`, Atul Raj Gautam `atul-rg`. Two Atuls: always use the handle.
+
+Git: one branch per person, `feat/<handle>-<phase>` (e.g. `feat/rudra-safety`). Pull `main` and rebase before pushing; open a PR into `main`. Atul Kumar Singh merges and keeps `main` green.
+
+Secrets go in your own `local.properties` (gitignored), read through `BuildConfig`: `LLM_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
+
+Contracts in `core/domain` connect the phases. Implement them in your feature and change the binding in your own `di/` module. Never change a contract's signature without telling the team first.
 
 1. Ask who you are working for if the name is not known; logs and ownership use it.
 2. Work only on a phase in `specs/office/README.md` that this person owns. If its spec file does not exist, write it from `_TEMPLATE.md` first.
