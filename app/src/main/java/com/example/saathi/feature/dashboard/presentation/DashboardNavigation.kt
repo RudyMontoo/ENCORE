@@ -9,6 +9,6 @@ data object DashboardRoute
 
 fun NavGraphBuilder.dashboardGraph(onBack: () -> Unit) {
     composable<DashboardRoute> {
-        DashboardScreen(onBack = onBack)
+        DashboardRoot(onBack = onBack)
     }
 }

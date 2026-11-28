@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phase 05 (family dashboard) strings; kept apart from strings.xml so phases don't conflict. -->
+<resources>
+    <string name="dashboard_title">परिवार डैशबोर्ड</string>
+    <string name="dashboard_subtitle">%1$s का यह हफ्ता</string>
+    <string name="dashboard_back">वापस</string>
+    <string name="dashboard_loading">जानकारी आ रही है…</string>
+    <string name="dashboard_empty">इस हफ्ते अभी कोई बातचीत नहीं हुई।</string>
+    <string name="dashboard_load_demo">डेमो हफ्ता लोड करें</string>
+    <string name="dashboard_loading_demo">डेमो लोड हो रहा है…</string>
+
+    <string name="dashboard_check_in_title">आज की बातचीत</string>
+    <string name="dashboard_check_in_done">हो गई ✓</string>
+    <string name="dashboard_check_in_missed">अभी तक नहीं हुई</string>
+    <string name="dashboard_talk_count_title">इस हफ्ते बातचीत</string>
+    <string name="dashboard_talk_count_value">%1$d बार</string>
+    <string name="dashboard_missed_medicine_title">दवा छूटने की बात</string>
+    <string name="dashboard_missed_medicine_value">%1$d बार</string>
+
+    <string name="dashboard_mood_title">मूड (पिछले 7 दिन)</string>
+    <string name="dashboard_mood_no_talk">बात नहीं हुई</string>
+    <string name="dashboard_mood_calm">शांत</string>
+    <string name="dashboard_mood_happy">खुश</string>
+    <string name="dashboard_mood_low">उदास</string>
+    <string name="dashboard_mood_anxious">घबराहट</string>
+    <string name="dashboard_mood_concerned">चिंतित</string>
+
+    <string name="dashboard_concerns_title">सेहत से जुड़ी बातें</string>
+    <string name="dashboard_concerns_none">इस हफ्ते कोई चिंता की बात नहीं हुई।</string>
+    <string name="dashboard_concern_count">%1$d बार</string>
+    <string name="dashboard_insight_title">इस हफ्ते की खास बात</string>
+    <string name="dashboard_insight_line">इस हफ्ते %1$s की बात %2$d बार हुई।</string>
+    <string name="dashboard_insight_quiet">इस हफ्ते सब ठीक रहा, कोई चिंता की बात नहीं हुई।</string>
+
+    <string name="dashboard_alerts_title">हाल के अलर्ट</string>
+    <string name="dashboard_alerts_none">इस हफ्ते कोई अलर्ट नहीं।</string>
+    <string name="dashboard_alert_snippet">उन्होंने कहा: \"%1$s\"</string>
+    <string name="dashboard_level_low">कम</string>
+    <string name="dashboard_level_medium">मध्यम</string>
+    <string name="dashboard_level_high">गंभीर</string>
+    <string name="dashboard_level_critical">बहुत गंभीर</string>
+    <string name="dashboard_action_none">कुछ नहीं</string>
+    <string name="dashboard_action_logged">दर्ज किया</string>
+    <string name="dashboard_action_check_in_alert_sent">हाल-चाल का संदेश भेजा</string>
+    <string name="dashboard_action_family_alert_sent">परिवार को अलर्ट भेजा</string>
+    <string name="dashboard_action_emergency_guidance_given">आपातकालीन सलाह दी</string>
+
+    <string name="dashboard_privacy_title">प्राइवेसी</string>
+    <string name="dashboard_privacy_note">पूरी बातचीत कभी नहीं दिखाई जाती।</string>
+    <string name="dashboard_privacy_mood">मूड का रुझान</string>
+    <string name="dashboard_privacy_health">सेहत की बातें</string>
+    <string name="dashboard_privacy_snippets">अलर्ट पर छोटे अंश</string>
+    <string name="dashboard_privacy_audio">आवाज़ की रिकॉर्डिंग</string>
+    <string name="dashboard_privacy_on">दिखता है</string>
+    <string name="dashboard_privacy_off">छुपा है</string>
+    <string name="dashboard_privacy_audio_on">सेव होती है</string>
+    <string name="dashboard_privacy_audio_off">सेव नहीं होती</string>
+
+    <string name="dashboard_signal_self_harm">खुद को नुकसान की बात</string>
+    <string name="dashboard_signal_chest_pain">सीने में दर्द</string>
+    <string name="dashboard_signal_dizziness">चक्कर</string>
+    <string name="dashboard_signal_fall">गिरना</string>
+    <string name="dashboard_signal_breathing">साँस की तकलीफ़</string>
+    <string name="dashboard_signal_missed_medication">दवा छूटना</string>
+    <string name="dashboard_signal_pain">दर्द</string>
+    <string name="dashboard_signal_loneliness">अकेलापन</string>
+</resources>
