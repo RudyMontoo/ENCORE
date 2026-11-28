@@ -1,7 +1,7 @@
 # 03 — Safety classifier + mood
 
 - **Owner:** Rudra Sharma
-- **Status:** todo
+- **Status:** done
 - **Package:** `com.example.saathi.feature.safety`
 
 ## Goal
@@ -20,13 +20,15 @@ Given one elder message, return `SafetyAssessment(level, signals, reason, mood)`
 - Out: alerting (04), UI.
 
 ## Touches shared code?
-None. Replace `StubSafetyClassifier` with `KeywordSafetyClassifier` and change the binding in `di/SafetyModule.kt`.
+`gradle/libs.versions.toml` and `app/build.gradle.kts` only to add JUnit5 + AssertK test deps (no test framework beyond JUnit4 existed yet) — landed as its own small commit, not mixed with feature code. No other shared files touched; `StubSafetyClassifier` was replaced with `KeywordSafetyClassifier`, bound in `di/SafetyModule.kt`.
+
+Stretch goal (LLM second opinion via shared `HttpClient`) was explicitly deferred — not implemented in this pass.
 
 ## Steps
-- [ ] Keyword tables in `data/`
-- [ ] `KeywordSafetyClassifier : SafetyClassifier`
-- [ ] Bind it in `di/SafetyModule.kt`, delete the stub
+- [x] Keyword tables in `data/`
+- [x] `KeywordSafetyClassifier : SafetyClassifier`
+- [x] Bind it in `di/SafetyModule.kt`, delete the stub
 
 ## Done when
-- [ ] Builds
-- [ ] Unit tests: every example phrase above, Devanagari + Roman, negation, mixed-case — this is the demo's money moment, test it hard
+- [x] Builds
+- [x] Unit tests: every example phrase above, Devanagari + Roman, negation, mixed-case — this is the demo's money moment, test it hard
