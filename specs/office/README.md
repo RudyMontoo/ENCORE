@@ -8,7 +8,7 @@ Shared contracts (interfaces + models) already exist in `core/domain/`, with stu
 | 01 | Project setup, shared contracts, deps | Atul Kumar Singh | `atul-ks` | done |
 | 02 | Voice conversation (STT, TTS, LLM companion) | Charanjeet Singh | `charanjeet` | doing |
 | 03 | Safety classifier + mood | Rudra Sharma | `rudra` | done |
-| 04 | Escalation engine (Telegram alerts, no-response flow) | Chirag | `chirag` | todo |
+| 04 | In-app escalation notifications and check-in flow | Chirag | `chirag` | doing |
 | 05 | Family dashboard | Atul Raj Gautam | `atul-rg` | todo |
 | 06 | Privacy, profile, storage (Room + DataStore), demo integration | Atul Kumar Singh | `atul-ks` | todo |
 
