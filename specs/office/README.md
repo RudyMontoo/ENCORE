@@ -6,7 +6,7 @@ Shared contracts (interfaces + models) already exist in `core/domain/`, with stu
 | # | Phase | Owner | Log handle | Status |
 |---|---|---|---|---|
 | 01 | Project setup, shared contracts, deps | Atul Kumar Singh | `atul-ks` | done |
-| 02 | Voice conversation (STT, TTS, LLM companion) | Charanjeet Singh | `charanjeet` | todo |
+| 02 | Voice conversation (STT, TTS, LLM companion) | Charanjeet Singh | `charanjeet` | doing |
 | 03 | Safety classifier + mood | Rudra Sharma | `rudra` | done |
 | 04 | Escalation engine (Telegram alerts, no-response flow) | Chirag | `chirag` | todo |
 | 05 | Family dashboard | Atul Raj Gautam | `atul-rg` | todo |

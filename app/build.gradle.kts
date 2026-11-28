@@ -7,11 +7,18 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-// Secrets live in local.properties (gitignored); each dev adds their own keys.
+// Secrets: .env at the repo root wins, local.properties is the fallback; both are gitignored.
 val localProperties = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
-fun secret(key: String) = "\"${localProperties.getProperty(key) ?: ""}\""
+val dotEnv: Map<String, String> = rootProject.file(".env").takeIf { it.exists() }?.readLines().orEmpty()
+    .map { it.trim() }
+    .filter { it.isNotEmpty() && !it.startsWith("#") && '=' in it }
+    .associate { it.substringBefore('=').trim() to it.substringAfter('=').trim().removeSurrounding("\"") }
+fun secret(key: String): String {
+    val value = dotEnv[key]?.takeIf { it.isNotBlank() } ?: localProperties.getProperty(key).orEmpty()
+    return "\"${value.replace("\\", "\\\\").replace("\"", "\\\"")}\""
+}
 
 android {
     namespace = "com.example.saathi"
@@ -27,6 +34,7 @@ android {
         versionName = "1.0"
 
         buildConfigField("String", "LLM_API_KEY", secret("LLM_API_KEY"))
+        buildConfigField("String", "OPENAI_API_KEY", secret("OPENAI_API_KEY"))
         buildConfigField("String", "TELEGRAM_BOT_TOKEN", secret("TELEGRAM_BOT_TOKEN"))
         buildConfigField("String", "TELEGRAM_CHAT_ID", secret("TELEGRAM_CHAT_ID"))
 
