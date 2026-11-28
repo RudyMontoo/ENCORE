@@ -1,14 +1,15 @@
 package com.example.saathi.feature.conversation.data
 
+import assertk.assertThat
+import assertk.assertions.isEqualTo
+import assertk.assertions.isTrue
 import com.example.saathi.core.domain.DataError
 import com.example.saathi.core.domain.EmptyResult
 import com.example.saathi.core.domain.Result
 import com.example.saathi.feature.conversation.domain.SpeechSynthesisError
 import com.example.saathi.feature.conversation.domain.SpeechSynthesizer
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
+import org.junit.jupiter.api.Test
 
 class SarvamSpeechSynthesizerTest {
 
@@ -41,9 +42,9 @@ class SarvamSpeechSynthesizerTest {
         val fallback = FakeFallback()
         val result = SarvamSpeechSynthesizer(FakeSource(Result.Success(listOf(clip))), player, fallback).speak("नमस्ते")
 
-        assertEquals(Result.Success(Unit), result)
-        assertEquals(1, player.played)
-        assertTrue(fallback.spoken.isEmpty())
+        assertThat(result).isEqualTo(Result.Success(Unit))
+        assertThat(player.played).isEqualTo(1)
+        assertThat(fallback.spoken.isEmpty()).isTrue()
     }
 
     @Test
@@ -52,7 +53,7 @@ class SarvamSpeechSynthesizerTest {
         SarvamSpeechSynthesizer(FakeSource(Result.Error(DataError.Network.REQUEST_TIMEOUT)), FakePlayer(emptyList()), fallback)
             .speak("नमस्ते")
 
-        assertEquals(listOf("नमस्ते"), fallback.spoken)
+        assertThat(fallback.spoken).isEqualTo(listOf("नमस्ते"))
     }
 
     @Test
@@ -60,7 +61,7 @@ class SarvamSpeechSynthesizerTest {
         val fallback = FakeFallback()
         SarvamSpeechSynthesizer(FakeSource(Result.Success(listOf(clip))), FakePlayer(listOf(false)), fallback).speak("नमस्ते")
 
-        assertEquals(listOf("नमस्ते"), fallback.spoken)
+        assertThat(fallback.spoken).isEqualTo(listOf("नमस्ते"))
     }
 
     @Test
@@ -69,7 +70,7 @@ class SarvamSpeechSynthesizerTest {
         SarvamSpeechSynthesizer(FakeSource(Result.Success(listOf(clip, clip))), FakePlayer(listOf(true, false)), fallback)
             .speak("नमस्ते")
 
-        assertTrue(fallback.spoken.isEmpty())
+        assertThat(fallback.spoken.isEmpty()).isTrue()
     }
 
     @Test
@@ -87,8 +88,8 @@ class SarvamSpeechSynthesizerTest {
         voice.prefetch(listOf("घबराइए मत", "घबराइए मत"))
         voice.speak("घबराइए मत")
 
-        assertEquals(1, requests)
-        assertEquals(1, player.played)
+        assertThat(requests).isEqualTo(1)
+        assertThat(player.played).isEqualTo(1)
     }
 
     @Test
@@ -97,6 +98,6 @@ class SarvamSpeechSynthesizerTest {
         val fallback = FakeFallback()
         SarvamSpeechSynthesizer(FakeSource(Result.Success(emptyList())), player, fallback).stop()
 
-        assertTrue(player.stopped && fallback.stopped)
+        assertThat(player.stopped && fallback.stopped).isTrue()
     }
 }

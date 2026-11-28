@@ -34,3 +34,8 @@
 - Files touched: **app/src/main/res/values/strings.xml** (`app_name`), `strings_conversation.xml`, `CompanionPrompt.kt`.
 - Gotcha for the demo phone: install Google's offline Hindi speech pack (emulator logged "language pack error 13"; online recognition still works).
 - Next: real phone test (speech in Hindi), then commits.
+
+## 04:55 — UI pass, rebase on main, JUnit5
+- Did: UI review on the emulator. Listening mic now uses the theme's calm tertiary colour (red stays for emergencies only); dialogue text is centred in the free space; agent steps are compact chips instead of up to 5 full lines. Rebased on `main` (Rudra's classifier + JUnit5/AssertK). Moved my tests to JUnit5 + AssertK because `useJUnitPlatform()` now skips JUnit4 tests silently. 51 tests pass (28 conversation + 23 safety).
+- For Atul KS (theme, shared): `SaathiTheme` still has `dynamicColor = true` and the template purple palette, so colours change with each phone's wallpaper; a fixed high-contrast palette would suit elders. `ExampleUnitTest` (JUnit4) no longer runs under `useJUnitPlatform()`.
+- Next: Atul KS validates on a real phone via the PR.

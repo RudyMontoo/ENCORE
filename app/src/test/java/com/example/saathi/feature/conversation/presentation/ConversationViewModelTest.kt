@@ -1,5 +1,11 @@
 package com.example.saathi.feature.conversation.presentation
 
+import assertk.assertThat
+import assertk.assertions.isEqualTo
+import assertk.assertions.isFalse
+import assertk.assertions.isNotNull
+import assertk.assertions.isNull
+import assertk.assertions.isTrue
 import com.example.saathi.core.domain.DataError
 import com.example.saathi.core.domain.Result
 import com.example.saathi.core.domain.model.EscalationAction
@@ -18,14 +24,9 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
-import org.junit.After
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
-import org.junit.Before
-import org.junit.Test
+import org.junit.jupiter.api.AfterEach
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ConversationViewModelTest {
@@ -39,10 +40,10 @@ class ConversationViewModelTest {
     private val events = FakeEventRepository()
     private val config = ConversationConfig(noResponseTimeoutMillis = 1_000, relistenDelayMillis = 100)
 
-    @Before
+    @BeforeEach
     fun setUp() = Dispatchers.setMain(dispatcher)
 
-    @After
+    @AfterEach
     fun tearDown() = Dispatchers.resetMain()
 
     private fun viewModel() = ConversationViewModel(
@@ -67,10 +68,10 @@ class ConversationViewModelTest {
     @Test
     fun `first mic tap asks for the microphone permission`() = runTest(dispatcher) {
         val vm = viewModel()
-        val event = backgroundScope.launch { assertEquals(ConversationUiEvent.RequestMicPermission, vm.events.first()) }
+        val event = backgroundScope.launch { assertThat(vm.events.first()).isEqualTo(ConversationUiEvent.RequestMicPermission) }
         vm.onAction(ConversationAction.OnMicClick)
         runCurrent()
-        assertTrue(event.isCompleted)
+        assertThat(event.isCompleted).isTrue()
     }
 
     @Test
@@ -78,20 +79,20 @@ class ConversationViewModelTest {
         val vm = viewModel()
         vm.start()
 
-        assertEquals(listOf("greeting:Kamla Devi"), voice.spoken)
-        assertTrue(vm.state.value.hasStarted)
-        assertEquals(VoiceStatus.LISTENING, vm.state.value.status)
-        assertEquals("Kamla Devi", vm.state.value.elderName)
+        assertThat(voice.spoken).isEqualTo(listOf("greeting:Kamla Devi"))
+        assertThat(vm.state.value.hasStarted).isTrue()
+        assertThat(vm.state.value.status).isEqualTo(VoiceStatus.LISTENING)
+        assertThat(vm.state.value.elderName).isEqualTo("Kamla Devi")
     }
 
     @Test
     fun `greeting and emergency lines are prepared as soon as the profile loads`() = runTest(dispatcher) {
         viewModel()
 
-        assertEquals("greeting:Kamla Devi", voice.prefetched.first())
-        assertTrue("emergency:HIGH:Rahul" in voice.prefetched)
-        assertTrue("emergency:CRITICAL:Rahul" in voice.prefetched)
-        assertTrue(voice.spoken.isEmpty())
+        assertThat(voice.prefetched.first()).isEqualTo("greeting:Kamla Devi")
+        assertThat("emergency:HIGH:Rahul" in voice.prefetched).isTrue()
+        assertThat("emergency:CRITICAL:Rahul" in voice.prefetched).isTrue()
+        assertThat(voice.spoken.isEmpty()).isTrue()
     }
 
     @Test
@@ -99,9 +100,9 @@ class ConversationViewModelTest {
         val vm = viewModel()
         vm.onAction(ConversationAction.OnMicPermissionResult(granted = false))
 
-        assertNotNull(vm.state.value.error)
-        assertFalse(vm.state.value.hasStarted)
-        assertTrue(voice.spoken.isEmpty())
+        assertThat(vm.state.value.error).isNotNull()
+        assertThat(vm.state.value.hasStarted).isFalse()
+        assertThat(voice.spoken.isEmpty()).isTrue()
     }
 
     @Test
@@ -111,14 +112,14 @@ class ConversationViewModelTest {
         vm.start()
 
         val state = vm.state.value
-        assertEquals("aaj khichdi khayi", state.elderLine)
-        assertEquals(listOf("greeting:Kamla Devi", "reply"), voice.spoken)
-        assertEquals("aaj khichdi khayi", escalator.events.single().transcriptSnippet)
-        assertEquals("elder_001", events.saved.single().elderId)
-        assertEquals(StepStatus.DONE, state.step(StepKind.REPLY)?.status)
-        assertEquals(StepStatus.SKIPPED, state.step(StepKind.ALERT)?.status)
-        assertNull(state.alert)
-        assertEquals(VoiceStatus.LISTENING, state.status)
+        assertThat(state.elderLine).isEqualTo("aaj khichdi khayi")
+        assertThat(voice.spoken).isEqualTo(listOf("greeting:Kamla Devi", "reply"))
+        assertThat(escalator.events.single().transcriptSnippet).isEqualTo("aaj khichdi khayi")
+        assertThat(events.saved.single().elderId).isEqualTo("elder_001")
+        assertThat(state.step(StepKind.REPLY)?.status).isEqualTo(StepStatus.DONE)
+        assertThat(state.step(StepKind.ALERT)?.status).isEqualTo(StepStatus.SKIPPED)
+        assertThat(state.alert).isNull()
+        assertThat(state.status).isEqualTo(VoiceStatus.LISTENING)
     }
 
     @Test
@@ -128,7 +129,7 @@ class ConversationViewModelTest {
         vm.start()
 
         val sent = companion.calls.single()
-        assertEquals(Speaker.ELDER, sent.first().speaker)
+        assertThat(sent.first().speaker).isEqualTo(Speaker.ELDER)
     }
 
     @Test
@@ -140,12 +141,12 @@ class ConversationViewModelTest {
         vm.start()
 
         val state = vm.state.value
-        assertTrue(companion.calls.isEmpty())
-        assertEquals("emergency:HIGH:Rahul", voice.spoken.last())
-        assertEquals(AlertStatus.SENT, state.alert?.status)
-        assertEquals("Rahul", state.alert?.contactName)
-        assertEquals(EscalationAction.FAMILY_ALERT_SENT, events.saved.single().actionTaken)
-        assertEquals(StepStatus.DONE, state.step(StepKind.ALERT)?.status)
+        assertThat(companion.calls.isEmpty()).isTrue()
+        assertThat(voice.spoken.last()).isEqualTo("emergency:HIGH:Rahul")
+        assertThat(state.alert?.status).isEqualTo(AlertStatus.SENT)
+        assertThat(state.alert?.contactName).isEqualTo("Rahul")
+        assertThat(events.saved.single().actionTaken).isEqualTo(EscalationAction.FAMILY_ALERT_SENT)
+        assertThat(state.step(StepKind.ALERT)?.status).isEqualTo(StepStatus.DONE)
     }
 
     @Test
@@ -156,8 +157,8 @@ class ConversationViewModelTest {
         val vm = viewModel()
         vm.start()
 
-        assertEquals(AlertStatus.NOT_SENT, vm.state.value.alert?.status)
-        assertEquals(StepStatus.FAILED, vm.state.value.step(StepKind.ALERT)?.status)
+        assertThat(vm.state.value.alert?.status).isEqualTo(AlertStatus.NOT_SENT)
+        assertThat(vm.state.value.step(StepKind.ALERT)?.status).isEqualTo(StepStatus.FAILED)
     }
 
     @Test
@@ -167,7 +168,7 @@ class ConversationViewModelTest {
         val vm = viewModel()
         vm.start()
 
-        assertEquals(config.snippetLimit, events.saved.single().transcriptSnippet.length)
+        assertThat(events.saved.single().transcriptSnippet.length).isEqualTo(config.snippetLimit)
     }
 
     @Test
@@ -177,9 +178,9 @@ class ConversationViewModelTest {
         val vm = viewModel()
         vm.start()
 
-        assertEquals("fallback", voice.spoken.last())
-        assertNotNull(vm.state.value.error)
-        assertEquals(StepStatus.FAILED, vm.state.value.step(StepKind.REPLY)?.status)
+        assertThat(voice.spoken.last()).isEqualTo("fallback")
+        assertThat(vm.state.value.error).isNotNull()
+        assertThat(vm.state.value.step(StepKind.REPLY)?.status).isEqualTo(StepStatus.FAILED)
     }
 
     @Test
@@ -189,8 +190,8 @@ class ConversationViewModelTest {
         val vm = viewModel()
         vm.start()
 
-        assertEquals("reply", voice.spoken.last())
-        assertEquals(SafetyLevel.LOW, events.saved.single().safety.level)
+        assertThat(voice.spoken.last()).isEqualTo("reply")
+        assertThat(events.saved.single().safety.level).isEqualTo(SafetyLevel.LOW)
     }
 
     @Test
@@ -199,16 +200,16 @@ class ConversationViewModelTest {
         vm.start()
 
         advanceTimeBy(config.noResponseTimeoutMillis + 1)
-        assertEquals("retry:1", voice.spoken.last())
+        assertThat(voice.spoken.last()).isEqualTo("retry:1")
         advanceTimeBy(config.noResponseTimeoutMillis + 1)
-        assertEquals("retry:2", voice.spoken.last())
-        assertTrue(escalator.noResponseCalls.isEmpty())
+        assertThat(voice.spoken.last()).isEqualTo("retry:2")
+        assertThat(escalator.noResponseCalls.isEmpty()).isTrue()
 
         advanceTimeBy(config.noResponseTimeoutMillis + 1)
-        assertEquals(listOf("elder_001"), escalator.noResponseCalls)
-        assertTrue(vm.state.value.checkInSent)
-        assertEquals(VoiceStatus.IDLE, vm.state.value.status)
-        assertEquals(StepStatus.DONE, vm.state.value.step(StepKind.CHECK_IN)?.status)
+        assertThat(escalator.noResponseCalls).isEqualTo(listOf("elder_001"))
+        assertThat(vm.state.value.checkInSent).isTrue()
+        assertThat(vm.state.value.status).isEqualTo(VoiceStatus.IDLE)
+        assertThat(vm.state.value.step(StepKind.CHECK_IN)?.status).isEqualTo(StepStatus.DONE)
     }
 
     @Test
@@ -219,8 +220,8 @@ class ConversationViewModelTest {
         vm.start()
 
         advanceTimeBy(config.relistenDelayMillis * 3)
-        assertEquals(3, speech.listenCount)
-        assertEquals(VoiceStatus.LISTENING, vm.state.value.status)
+        assertThat(speech.listenCount).isEqualTo(3)
+        assertThat(vm.state.value.status).isEqualTo(VoiceStatus.LISTENING)
     }
 
     @Test
@@ -228,15 +229,15 @@ class ConversationViewModelTest {
         val vm = viewModel()
         vm.start()
         advanceTimeBy(config.noResponseTimeoutMillis + 1)
-        assertEquals("retry:1", voice.spoken.last())
+        assertThat(voice.spoken.last()).isEqualTo("retry:1")
 
         speech.queue(SpeechEvent.Final("haan theek hoon"))
         vm.onAction(ConversationAction.OnMicClick) // stop the current (silent) session
         vm.onAction(ConversationAction.OnMicPermissionResult(granted = true))
-        assertEquals("reply", voice.spoken.last())
+        assertThat(voice.spoken.last()).isEqualTo("reply")
 
         advanceTimeBy(config.noResponseTimeoutMillis + 1)
-        assertEquals("retry:1", voice.spoken.last())
+        assertThat(voice.spoken.last()).isEqualTo("retry:1")
     }
 
     @Test
@@ -246,9 +247,9 @@ class ConversationViewModelTest {
         vm.start()
 
         advanceTimeBy(config.noResponseTimeoutMillis * 5)
-        assertTrue(escalator.noResponseCalls.isEmpty())
-        assertNotNull(vm.state.value.error)
-        assertEquals(VoiceStatus.IDLE, vm.state.value.status)
+        assertThat(escalator.noResponseCalls.isEmpty()).isTrue()
+        assertThat(vm.state.value.error).isNotNull()
+        assertThat(vm.state.value.status).isEqualTo(VoiceStatus.IDLE)
     }
 
     @Test
@@ -258,8 +259,8 @@ class ConversationViewModelTest {
         vm.onAction(ConversationAction.OnScreenStopped)
 
         advanceTimeBy(config.noResponseTimeoutMillis * 5)
-        assertEquals(VoiceStatus.IDLE, vm.state.value.status)
-        assertEquals(listOf("greeting:Kamla Devi"), voice.spoken)
+        assertThat(vm.state.value.status).isEqualTo(VoiceStatus.IDLE)
+        assertThat(voice.spoken).isEqualTo(listOf("greeting:Kamla Devi"))
     }
 
     @Test
@@ -272,6 +273,6 @@ class ConversationViewModelTest {
         vm.onAction(ConversationAction.OnPrivacyClick)
         runCurrent()
 
-        assertEquals(listOf(ConversationUiEvent.OpenDashboard, ConversationUiEvent.OpenPrivacy), received)
+        assertThat(received).isEqualTo(listOf(ConversationUiEvent.OpenDashboard, ConversationUiEvent.OpenPrivacy))
     }
 }

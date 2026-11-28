@@ -1,5 +1,7 @@
 package com.example.saathi.feature.conversation.data
 
+import assertk.assertThat
+import assertk.assertions.isEqualTo
 import com.example.saathi.core.domain.DataError
 import com.example.saathi.core.domain.Result
 import com.example.saathi.feature.conversation.domain.ChatMessage
@@ -8,8 +10,7 @@ import com.example.saathi.feature.conversation.domain.CompanionReply
 import com.example.saathi.feature.conversation.domain.ReplySource
 import com.example.saathi.feature.conversation.domain.Speaker
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.assertEquals
-import org.junit.Test
+import org.junit.jupiter.api.Test
 
 class FallbackCompanionRepositoryTest {
 
@@ -29,8 +30,8 @@ class FallbackCompanionRepositoryTest {
         val openAi = FakeSource(Result.Success("hello"))
         val result = FallbackCompanionRepository(sarvam, openAi).reply("Kamla Devi", history)
 
-        assertEquals(Result.Success(CompanionReply("नमस्ते", ReplySource.PRIMARY)), result)
-        assertEquals(0, openAi.calls)
+        assertThat(result).isEqualTo(Result.Success(CompanionReply("नमस्ते", ReplySource.PRIMARY)))
+        assertThat(openAi.calls).isEqualTo(0)
     }
 
     @Test
@@ -39,7 +40,7 @@ class FallbackCompanionRepositoryTest {
         val openAi = FakeSource(Result.Success("नमस्ते जी"))
         val result = FallbackCompanionRepository(sarvam, openAi).reply("Kamla Devi", history)
 
-        assertEquals(Result.Success(CompanionReply("नमस्ते जी", ReplySource.FALLBACK)), result)
+        assertThat(result).isEqualTo(Result.Success(CompanionReply("नमस्ते जी", ReplySource.FALLBACK)))
     }
 
     @Test
@@ -48,7 +49,7 @@ class FallbackCompanionRepositoryTest {
         val openAi = FakeSource(Result.Error(DataError.Network.NO_INTERNET))
         val result = FallbackCompanionRepository(sarvam, openAi).reply("Kamla Devi", history)
 
-        assertEquals(Result.Error(DataError.Network.NO_INTERNET), result)
+        assertThat(result).isEqualTo(Result.Error(DataError.Network.NO_INTERNET))
     }
 
     @Test
@@ -57,11 +58,11 @@ class FallbackCompanionRepositoryTest {
         val openAi = FakeSource(Result.Error(DataError.Network.UNAUTHORIZED))
         val result = FallbackCompanionRepository(sarvam, openAi).reply("Kamla Devi", history)
 
-        assertEquals(Result.Error(DataError.Network.TOO_MANY_REQUESTS), result)
+        assertThat(result).isEqualTo(Result.Error(DataError.Network.TOO_MANY_REQUESTS))
     }
 
     @Test
     fun `cleanReply strips reasoning tags and markdown`() {
-        assertEquals("नमस्ते जी, कैसे हैं?", "<think>plan</think> **नमस्ते जी**,\n कैसे हैं?".cleanReply())
+        assertThat("<think>plan</think> **नमस्ते जी**,\n कैसे हैं?".cleanReply()).isEqualTo("नमस्ते जी, कैसे हैं?")
     }
 }
