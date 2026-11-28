@@ -1,7 +1,7 @@
 # 02 — Voice conversation
 
 - **Owner:** Charanjeet Singh
-- **Status:** todo
+- **Status:** doing (code, previews and tests done; needs on-phone check with real keys)
 - **Package:** `com.example.saathi.feature.conversation`
 
 ## Goal
@@ -15,18 +15,21 @@ The elder taps one big button, speaks Hindi/Hinglish, and Saathi answers by voic
 - Out: storing raw audio (never), long-term memory beyond the session (stretch), safety rules (03).
 
 ## Touches shared code?
-None. Use `InMemoryElderProfileRepository.DEMO_ELDER_ID` for the elder id.
+- `app/build.gradle.kts`: `OPENAI_API_KEY` BuildConfig field, and secrets now read from `.env` first, `local.properties` second (approved; separate commit).
+- `.gitignore` (`.env`, `.env.*`), new `.env.example` template, and the secrets line in `CLAUDE.md`.
+- New resource file `res/values/strings_conversation.xml` (own file, so `strings.xml` stays conflict-free).
+- Elder id comes from `ElderProfileRepository`, so no import of the privacy feature.
 
 ## Steps
-- [ ] MVI: `ConversationState/Action/Event`, `ConversationViewModel`, `ConversationRoot` + `ConversationScreen` (keep the Dashboard/Privacy buttons)
-- [ ] Speech-to-text wrapper in `data/`
-- [ ] TTS wrapper in `data/`
-- [ ] `CompanionRepository` (LLM) in `domain/` + `data/`
-- [ ] Wire classify → escalate → save
-- [ ] No-response timer
-- [ ] Register everything in `di/ConversationModule.kt`
+- [x] MVI: `ConversationState/Action/Event`, `ConversationViewModel`, `ConversationRoot` + `ConversationScreen` (keep the Dashboard/Privacy buttons)
+- [x] Speech-to-text wrapper in `data/`
+- [x] TTS wrapper in `data/`
+- [x] `CompanionRepository` (LLM) in `domain/` + `data/`
+- [x] Wire classify → escalate → save
+- [x] No-response timer
+- [x] Register everything in `di/ConversationModule.kt`
 
 ## Done when
-- [ ] Builds with `./gradlew :app:compileDebugKotlin`
-- [ ] Previews: idle, listening, thinking, speaking, emergency, error
-- [ ] ViewModel tests with fake classifier/escalator/repository
+- [x] Builds with `./gradlew :app:compileDebugKotlin`
+- [x] Previews: idle, listening, thinking, speaking, emergency, error
+- [x] ViewModel tests with fake classifier/escalator/repository

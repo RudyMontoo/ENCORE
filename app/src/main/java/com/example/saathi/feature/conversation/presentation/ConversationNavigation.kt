@@ -9,6 +9,6 @@ data object ConversationRoute
 
 fun NavGraphBuilder.conversationGraph(onOpenDashboard: () -> Unit, onOpenPrivacy: () -> Unit) {
     composable<ConversationRoute> {
-        ConversationScreen(onOpenDashboard = onOpenDashboard, onOpenPrivacy = onOpenPrivacy)
+        ConversationRoot(onOpenDashboard = onOpenDashboard, onOpenPrivacy = onOpenPrivacy)
     }
 }
