@@ -40,7 +40,7 @@ Team and log handles: Charanjeet Singh `charanjeet`, Atul Kumar Singh `atul-ks`,
 
 Git: one branch per person, `feat/<handle>-<phase>` (e.g. `feat/rudra-safety`). Pull `main` and rebase before pushing; open a PR into `main`. Atul Kumar Singh merges and keeps `main` green.
 
-Secrets go in your own `.env` at the repo root (copy `.env.example`; gitignored), read through `BuildConfig`: `LLM_API_KEY` (Sarvam), `OPENAI_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`. Keys in `local.properties` still work as a fallback.
+Secrets go in your own `.env` at the repo root (copy `.env.example`; gitignored), read through `BuildConfig`: `LLM_API_KEY` (Sarvam), `OPENAI_API_KEY`. Keys in `local.properties` still work as a fallback.
 
 Contracts in `core/domain` connect the phases. Implement them in your feature and change the binding in your own `di/` module. Never change a contract's signature without telling the team first.
 
