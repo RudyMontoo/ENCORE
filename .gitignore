@@ -15,3 +15,8 @@
 local.properties
 .kotlin
 .idea/
+
+# Secrets: keep real keys out of git; .env.example is the shared template.
+.env
+.env.*
+!.env.example
