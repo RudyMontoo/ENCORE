@@ -9,7 +9,7 @@ Shared contracts (interfaces + models) already exist in `core/domain/`, with stu
 | 02 | Voice conversation (STT, TTS, LLM companion) | Charanjeet Singh | `charanjeet` | doing |
 | 03 | Safety classifier + mood | Rudra Sharma | `rudra` | done |
 | 04 | In-app escalation notifications and check-in flow | Chirag | `chirag` | doing |
-| 05 | Family dashboard | Atul Raj Gautam | `atul-rg` | todo |
+| 05 | Family dashboard | Atul Raj Gautam | `atul-rg` | doing |
 | 06 | Privacy, profile, storage (Room + DataStore), demo integration | Atul Kumar Singh | `atul-ks` | todo |
 
 Status: `todo` · `doing` · `done`. Log file: `specs/logs/YYYY-MM-DD-<log handle>.md`.
