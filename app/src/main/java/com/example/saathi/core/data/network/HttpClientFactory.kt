@@ -10,15 +10,12 @@ import io.ktor.http.HttpHeaders
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
 
-// One shared client for the LLM (conversation) and Telegram (escalation).
 object HttpClientFactory {
     fun create(): HttpClient = HttpClient(OkHttp) {
         install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true }) }
-        // Debug only; Telegram is skipped because its bot token sits in the URL path.
         if (BuildConfig.DEBUG) install(Logging) {
             level = LogLevel.INFO
             sanitizeHeader { it == HttpHeaders.Authorization }
-            filter { !it.url.host.contains("telegram.org") }
         }
     }
 }

@@ -35,9 +35,6 @@ android {
 
         buildConfigField("String", "LLM_API_KEY", secret("LLM_API_KEY"))
         buildConfigField("String", "OPENAI_API_KEY", secret("OPENAI_API_KEY"))
-        buildConfigField("String", "TELEGRAM_BOT_TOKEN", secret("TELEGRAM_BOT_TOKEN"))
-        buildConfigField("String", "TELEGRAM_CHAT_ID", secret("TELEGRAM_CHAT_ID"))
-
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

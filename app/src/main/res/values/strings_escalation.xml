@@ -1,0 +1,20 @@
+<resources>
+    <string name="escalation_channel_name">Parivaar suraksha alerts</string>
+    <string name="escalation_check_in_channel_name">Parivaar check-ins</string>
+    <string name="escalation_call_contact">%1$s ko call karein</string>
+    <string name="escalation_call_112">112 par call karein</string>
+    <string name="escalation_critical_title">Aashray safety alert</string>
+    <string name="escalation_family_title">Aashray family alert</string>
+    <string name="escalation_check_in_title">%1$s ke liye check-in</string>
+    <string name="escalation_detected">Dekhi gayi baat: %1$s</string>
+    <string name="escalation_unknown_concern">suraksha se judi ek baat saamne aayi</string>
+    <string name="escalation_time">Samay: %1$s</string>
+    <string name="escalation_snippet">Aapne kaha: %1$s</string>
+    <string name="escalation_contact_suggestion">Kripya %1$s se sampark karein.</string>
+    <string name="escalation_family_suggestion">Kripya parivaar se sampark karein.</string>
+    <string name="escalation_emergency_guidance">Zarurat ho toh 112 par call karein.</string>
+    <string name="escalation_check_in_message">Abhi awaaz nahi mili. Kripya haal poochh lein.</string>
+    <string name="escalation_action_sleeping">So rahe hain</string>
+    <string name="escalation_action_busy">Abhi vyast hain</string>
+    <string name="escalation_action_handled">Handled</string>
+</resources>
